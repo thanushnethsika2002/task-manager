@@ -1,11 +1,5 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
-import { TasksModule } from './tasks/tasks.module';
+// Change this line:
+MongooseModule.forRoot('mongodb://localhost:27017/task-manager'),
 
-@Module({
-  imports: [
-    MongooseModule.forRoot('mongodb://localhost:27017/task-manager'),
-    TasksModule,
-  ],
-})
-export class AppModule {}
+// To your Atlas connection string:
+MongooseModule.forRoot('mongodb+srv://your-username:your-password@cluster.mongodb.net/task-manager?retryWrites=true&w=majority'),
